@@ -4,6 +4,8 @@ services:
   db:
     image: postgres:16
 
+    restart: unless-stopped
+
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
@@ -15,6 +17,8 @@ services:
   web:
     build: .
 
+    restart: unless-stopped
+
     command: ./bin/rails server -b 0.0.0.0
 
     ports:
@@ -24,10 +28,8 @@ services:
       DB_HOST: db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-
       RAILS_ENV: development
-      SECRET_KEY_BASE: dummy   
-
+      SECRET_KEY_BASE: dummy
 
     depends_on:
       - db
